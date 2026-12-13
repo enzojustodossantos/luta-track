@@ -1103,3 +1103,180 @@ select.campo-entrada {
   background: transparent;
   border-color: var(--cor-pendente-borda);
 }
+
+/* ---------- Progresso ---------- */
+.navegacao-mes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.botao-mes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--cor-texto-intermediario);
+}
+.botao-mes.desativado {
+  opacity: 0.25;
+}
+.nome-mes {
+  min-width: 92px;
+  text-align: center;
+  font-weight: 700;
+}
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 6px;
+  text-align: center;
+}
+.calendario-letra {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  padding-bottom: 4px;
+}
+.calendario-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.calendario-numero {
+  font-size: 16px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.calendario-dia.futuro .calendario-numero {
+  color: var(--cor-texto-secundario);
+  opacity: 0.6;
+}
+.calendario-dia.hoje {
+  border-color: var(--cor-destaque);
+}
+.calendario-pontos {
+  display: flex;
+  gap: 3px;
+  min-height: 6px;
+}
+.calendario-pontos > span,
+.legenda .ponto-modalidade,
+.ponto-falta,
+.ponto-sem-registro {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.ponto-falta {
+  background: var(--cor-nao-realizado);
+}
+.ponto-sem-registro {
+  background: var(--cor-pendente);
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--cor-texto-intermediario);
+}
+.legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.grafico-semanal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.barra-trilho-alto {
+  height: 120px;
+}
+.barra-semana {
+  background: var(--cor-botao-secundario-borda);
+}
+.barra-semana.atual {
+  background: var(--cor-destaque);
+}
+.linha-media {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--cor-texto-secundario);
+  pointer-events: none;
+}
+.linha-media span {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  font-size: 11px;
+  color: var(--cor-texto-secundario);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.dia-historico {
+  margin-bottom: 8px;
+}
+.dia-historico-titulo {
+  margin: 14px 4px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-texto-intermediario);
+}
+button.item-historico,
+.item-historico {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.item-historico-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.item-historico-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.item-historico-carga .numero {
+  font-size: 24px;
+  line-height: 1;
+}
+.item-historico-editar {
+  color: var(--cor-texto-secundario);
+}
+.nota-historico {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.texto-pendente {
+  color: var(--cor-pendente);
+}
+
+.cartao .linha-espacada > .titulo-cartao {
+  white-space: nowrap;
+}
+.cartao .linha-espacada > .texto-pequeno {
+  text-align: right;
+}
