@@ -3,6 +3,7 @@
 PWA pessoal para planejar, executar e registrar treinos de Boxe, Muay Thai, MMA e BJJ.
 Funciona offline e guarda os dados no próprio aparelho (IndexedDB).
 
+- App publicado: https://enzojustodossantos.github.io/luta-track/
 - Especificação: [docs/especificacao.md](docs/especificacao.md)
 - Protótipo visual: [docs/telas/](docs/telas/)
 
@@ -77,7 +78,16 @@ Quando você abre o app depois de publicar, ele baixa a versão nova em segundo 
 
 O app é só um site estático: publicar é enviar a pasta `dist/` para uma hospedagem com HTTPS.
 
-### Netlify (recomendado)
+### GitHub Pages (em uso)
+
+O arquivo `.github/workflows/pages.yml` publica sozinho a cada `git push` na branch `main`:
+roda os testes, faz o build com `BASE=/luta-track/` e publica a pasta `dist/`.
+O andamento aparece na aba **Actions** do repositório.
+
+Observação: o GitHub Pages não deixa configurar cabeçalhos de cache. O aviso de atualização
+continua funcionando, mas pode demorar alguns minutos a mais para aparecer.
+
+### Netlify (alternativa)
 
 O arquivo `netlify.toml` já tem o comando de build e os cabeçalhos de cache.
 
@@ -99,21 +109,8 @@ npm run build; npx netlify-cli deploy --prod --dir=dist
 
 Na primeira vez ele pergunta se é um site novo e qual nome usar.
 
-### GitHub Pages
-
-O GitHub Pages publica o site numa subpasta (`https://seu-usuario.github.io/luta-track/`),
-então o build precisa saber esse caminho pela variável `BASE`:
-
-```powershell
-$env:BASE = '/luta-track/'; npm run build
-```
-
-Depois, publique a pasta `dist/` pelo GitHub Actions (Settings → Pages → Source: GitHub Actions,
-com o modelo "Static HTML" apontando para `dist`). Se o repositório se chamar
-`seu-usuario.github.io`, não precisa de `BASE`.
-
-Observação: o GitHub Pages não deixa configurar cabeçalhos de cache. O aviso de atualização
-continua funcionando, mas pode demorar alguns minutos a mais para aparecer.
+Atenção: se a sua equipe no Netlify exigir login de visitantes (Visitor access → Netlify Team login),
+o site responde 401 e o iPhone não consegue abrir o app. Desligue essa opção no site.
 
 ## Instalar no iPhone
 
