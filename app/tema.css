@@ -381,3 +381,85 @@ textarea {
     transition: none !important;
   }
 }
+
+/* ---------- Cabeçalho das telas ---------- */
+.cabecalho {
+  margin-bottom: 20px;
+}
+.cabecalho-linha {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cabecalho .titulo-tela {
+  margin: 0;
+}
+.cabecalho-subtitulo {
+  margin: 0 0 2px;
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--altura-botao);
+  margin: -8px 0 4px -6px;
+  color: var(--cor-texto-intermediario);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Botão redondo com ícone (engrenagem do Hoje). */
+.botao-redondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--altura-botao);
+  height: var(--altura-botao);
+  border-radius: 50%;
+  background: var(--cor-botao-secundario);
+  border: 1px solid var(--cor-botao-secundario-borda);
+  color: var(--cor-texto);
+}
+
+.rodape-versao {
+  margin-top: 32px;
+  text-align: center;
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+/* ---------- Barra de abas ---------- */
+.barra-abas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  /* A altura soma a área segura de baixo (a "barrinha" do iPhone), para os ícones
+     não ficarem embaixo dela. */
+  height: calc(var(--altura-barra-abas) + var(--area-segura-baixo));
+  padding: 0 var(--area-segura-direita) var(--area-segura-baixo) var(--area-segura-esquerda);
+  background: var(--cor-barra-abas);
+  border-top: 1px solid var(--cor-cartao-borda);
+}
+.aba {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--altura-botao);
+  color: var(--cor-texto-secundario);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--duracao-animacao);
+}
+.aba[aria-current='page'] {
+  color: var(--cor-destaque);
+}
