@@ -466,3 +466,12 @@ textarea {
 .rodape-versao + .rodape-versao {
   margin-top: 4px;
 }
+.rodape-armazenamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.rodape-botao {
+  font-size: var(--tamanho-texto-pequeno);
+}
