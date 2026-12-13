@@ -16,6 +16,7 @@ import { concluir, voltarParaPendente } from '../dominio/estados.js';
  */
 export async function concluirAgendamento(agendamentoId, campos, agora = Date.now()) {
   const tx = banco().transaction(['agendamentos', 'sessoes'], 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const agendamentos = tx.objectStore('agendamentos');
   const sessoes = tx.objectStore('sessoes');
   const ag = await agendamentos.get(agendamentoId);
@@ -38,6 +39,7 @@ export async function registrarAvulsa(campos, agora = Date.now()) {
 /** Edita duração, intensidade e nota (e, na avulsa, também data, hora, modalidade e contexto). */
 export async function editarSessaoSalva(id, campos, agora = Date.now()) {
   const tx = banco().transaction('sessoes', 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const atual = await tx.store.get(id);
   if (!atual) throw new Error('Esta sessão não existe mais.');
   const editada = editarSessao(atual, campos, { agora });
@@ -52,6 +54,7 @@ export async function editarSessaoSalva(id, campos, agora = Date.now()) {
  */
 export async function excluirSessao(id) {
   const tx = banco().transaction(['sessoes', 'agendamentos', 'anotacoes'], 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const sessoes = tx.objectStore('sessoes');
   const sessao = await sessoes.get(id);
   if (!sessao) throw new Error('Esta sessão não existe mais.');

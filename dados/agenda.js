@@ -25,6 +25,7 @@ async function aplicarPlano(store, { apagarIds = [], criar = [] }) {
  */
 export async function sincronizarAgenda(hoje = dataDeHoje()) {
   const tx = banco().transaction(['rotinas', 'agendamentos'], 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const ativas = (await tx.objectStore('rotinas').getAll()).filter((r) => r.ativa && !r.vigenteAte);
   const store = tx.objectStore('agendamentos');
   const existentes = (await store.getAll()).filter((a) => a.chaveOcorrencia);
@@ -41,6 +42,7 @@ export async function sincronizarAgenda(hoje = dataDeHoje()) {
  */
 export async function salvarRotinas(lista, hoje = dataDeHoje()) {
   const tx = banco().transaction(['rotinas', 'agendamentos'], 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const rotinas = tx.objectStore('rotinas');
   const agendamentos = tx.objectStore('agendamentos');
   for (const rotina of lista) {
@@ -54,6 +56,7 @@ export async function salvarRotinas(lista, hoje = dataDeHoje()) {
 /** Muda um agendamento só, conferindo a regra antes. */
 async function alterarUm(id, regra) {
   const tx = banco().transaction('agendamentos', 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const atual = await tx.store.get(id);
   if (!atual) throw new Error('Este agendamento não existe mais.');
   const novo = regra(atual);
@@ -75,6 +78,7 @@ export const cancelarAgendamento = (id, motivo) => alterarUm(id, (a) => cancelar
 /** Reagendar: o original e o novo são gravados juntos. */
 export async function reagendarAgendamento(id, { data, hora }) {
   const tx = banco().transaction('agendamentos', 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const atual = await tx.store.get(id);
   if (!atual) throw new Error('Este agendamento não existe mais.');
   const { original, novo } = reagendar(atual, { data, hora }, { gerarId: novoId });
@@ -87,6 +91,7 @@ export async function reagendarAgendamento(id, { data, hora }) {
 /** Desfaz um cancelamento ou um reagendamento (este apaga o novo, numa transação só). */
 export async function desfazer(id) {
   const tx = banco().transaction('agendamentos', 'readwrite');
+  tx.done.catch(() => {}); // o erro já chega pela operação que falhou; evita aviso solto
   const atual = await tx.store.get(id);
   if (!atual) throw new Error('Este agendamento não existe mais.');
   if (atual.estado === 'cancelado') {
