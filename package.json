@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "icones": "node scripts/gerar-icones.js",
-    "fontes": "node scripts/copiar-fontes.js"
+    "fontes": "node scripts/copiar-fontes.js",
+    "dados-teste": "node scripts/gerar-dados.js"
   },
   "dependencies": {
     "idb": "^8.0.4"

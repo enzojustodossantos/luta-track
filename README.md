@@ -67,6 +67,7 @@ Scripts auxiliares:
 
 - `npm run fontes`: copia Inter e Barlow Condensed para `public/fontes/` (só ao atualizar as fontes).
 - `npm run icones`: gera os ícones PNG em `public/icones/` a partir do desenho em SVG.
+- `npm run dados-teste`: gera `dados-teste/luta-track-dados-teste.json`, um backup com 1 ano de dados fictícios (cerca de 400 treinos) para testar o desempenho. Importe em Configurações → Backup. **A importação substitui todos os dados do aparelho**: use um navegador de teste ou faça antes um backup dos dados reais. A pasta `dados-teste/` não vai para o Git.
 
 ## Como as atualizações chegam ao iPhone
 
