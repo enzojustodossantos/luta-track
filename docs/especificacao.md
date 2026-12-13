@@ -300,27 +300,27 @@ Uma versão só está concluída quando todos os itens passarem no iPhone real, 
 
 ### V1a
 
-- [ ] O app instala na tela inicial, abre sem barra do navegador e funciona em modo avião.
-- [ ] Aberto pelo Safari em vez do ícone, mostra o aviso de modo instalado.
-- [ ] Uma rotina com 4 aulas semanais gera os agendamentos dos próximos 14 dias, sem duplicar ao reabrir o app várias vezes.
-- [ ] Ficar 3 dias sem abrir o app não cria pendências desses dias.
-- [ ] Alterar o horário de um agendamento não muda a rotina nem as semanas seguintes.
-- [ ] Trocar o dia da semana de uma rotina move os agendamentos futuros pendentes e mantém os editados e os passados.
-- [ ] Pausar e reativar uma rotina remove e recria os agendamentos futuros corretamente.
-- [ ] Um treino extra no mesmo dia de uma aula aparece como item separado, e os dois somam na carga quando concluídos.
-- [ ] Todas as transições de estado permitidas funcionam, as proibidas não aparecem, e só "não realizado" conta como falta.
-- [ ] Reagendar cria o novo agendamento ligado ao original, e desfazer volta o original para pendente.
-- [ ] Um agendamento passado sem registro aparece no Hoje perguntando "Fez?".
-- [ ] Registrar uma sessão às 23h30 grava a data de hoje, não a de amanhã.
-- [ ] O registro rápido leva no máximo 3 toques mais a intensidade.
-- [ ] Editar ou excluir uma sessão atualiza a carga e o estado do agendamento.
-- [ ] Carga diária, semanal, indicador de 7 dias e média batem com o cálculo manual em 5 casos de teste, incluindo histórico curto e sessão sem intensidade.
-- [ ] Check-in e anotações simples são salvos e aparecem no histórico.
-- [ ] Exportar, apagar os dados, importar com prévia e confirmar devolve tudo igual.
-- [ ] Importar um arquivo corrompido ou de outro app mostra erro e não altera nada.
-- [ ] O aviso de backup aparece depois do prazo.
-- [ ] Com 1 ano de dados de teste (cerca de 400 sessões), o app abre em menos de 2 segundos.
-- [ ] Os testes automáticos de dominio/ passam.
+- [x] O app instala na tela inicial, abre sem barra do navegador e funciona em modo avião.
+- [x] Aberto pelo Safari em vez do ícone, mostra o aviso de modo instalado.
+- [x] Uma rotina com 4 aulas semanais gera os agendamentos dos próximos 14 dias, sem duplicar ao reabrir o app várias vezes.
+- [x] Ficar 3 dias sem abrir o app não cria pendências desses dias.
+- [x] Alterar o horário de um agendamento não muda a rotina nem as semanas seguintes.
+- [x] Trocar o dia da semana de uma rotina move os agendamentos futuros pendentes e mantém os editados e os passados.
+- [x] Pausar e reativar uma rotina remove e recria os agendamentos futuros corretamente.
+- [x] Um treino extra no mesmo dia de uma aula aparece como item separado, e os dois somam na carga quando concluídos.
+- [x] Todas as transições de estado permitidas funcionam, as proibidas não aparecem, e só "não realizado" conta como falta.
+- [x] Reagendar cria o novo agendamento ligado ao original, e desfazer volta o original para pendente.
+- [x] Um agendamento passado sem registro aparece no Hoje perguntando "Fez?".
+- [x] Registrar uma sessão às 23h30 grava a data de hoje, não a de amanhã.
+- [x] O registro rápido leva no máximo 3 toques mais a intensidade.
+- [x] Editar ou excluir uma sessão atualiza a carga e o estado do agendamento.
+- [x] Carga diária, semanal, indicador de 7 dias e média batem com o cálculo manual em 5 casos de teste, incluindo histórico curto e sessão sem intensidade.
+- [x] Check-in e anotações simples são salvos e aparecem no histórico.
+- [x] Exportar, apagar os dados, importar com prévia e confirmar devolve tudo igual.
+- [x] Importar um arquivo corrompido ou de outro app mostra erro e não altera nada.
+- [x] O aviso de backup aparece depois do prazo.
+- [x] Com 1 ano de dados de teste (cerca de 400 sessões), o app abre em menos de 2 segundos.
+- [x] Os testes automáticos de dominio/ passam.
 
 ### V1b
 
@@ -444,21 +444,21 @@ A ordem segue as dependências. Cada etapa termina com o app funcionando no iPho
 
 ### V1a
 
-- [ ] **Projeto:** estrutura de pastas, manifest, ícones, Service Worker com cache versionado e aviso de atualização, publicação na hospedagem com HTTPS.
-- [ ] **Instalação:** testar no iPhone pelo ícone, com o aviso de modo instalado.
-- [ ] **Navegação:** roteador por hash, barra de abas (Técnicas oculta), áreas seguras da tela.
-- [ ] **Utilitários de data:** data local, dia da semana e semana de segunda, com testes, incluindo o caso das 23h30.
-- [ ] **Banco:** IndexedDB com idb, stores da V1a e V1b, índices (chaveOcorrencia único, data, agendamentoId), versaoEsquema, sistema de migrações sobre JSON e pedido de armazenamento persistente.
-- [ ] **Backup:** exportar (Web Share ou download), validar, migrar, prévia, confirmar e importar em transação única. Testar com arquivo corrompido.
-- [ ] **Rotina fixa:** tela em Configurações para criar, editar, pausar, reativar e encerrar.
-- [ ] **Agendamentos:** geração de 14 dias sem retroativo, regra de edição da rotina, extras, transições de estado, reagendar e desfazer. Testes de dominio/ para tudo.
-- [ ] **Sessões:** registro rápido, sessão avulsa, concluir agendamento na mesma transação, editar e excluir.
-- [ ] **Carga:** cálculos diário, semanal, indicador de 7 dias e histórico curto, com testes. Telas no Hoje e no Progresso.
-- [ ] **Check-in e anotações simples.**
-- [ ] **Painel Hoje:** agendamentos do dia, pendências de 7 dias, check-in, carga, próximos 3 dias, aviso de backup.
-- [ ] **Progresso:** histórico com edição e histórico de carga.
-- [ ] **Dados de teste:** gerador de 1 ano de dados fictícios para medir desempenho.
-- [ ] **Fechamento:** passar todos os critérios da V1a no iPhone.
+- [x] **Projeto:** estrutura de pastas, manifest, ícones, Service Worker com cache versionado e aviso de atualização, publicação na hospedagem com HTTPS.
+- [x] **Instalação:** testar no iPhone pelo ícone, com o aviso de modo instalado.
+- [x] **Navegação:** roteador por hash, barra de abas (Técnicas oculta), áreas seguras da tela.
+- [x] **Utilitários de data:** data local, dia da semana e semana de segunda, com testes, incluindo o caso das 23h30.
+- [x] **Banco:** IndexedDB com idb, stores da V1a e V1b, índices (chaveOcorrencia único, data, agendamentoId), versaoEsquema, sistema de migrações sobre JSON e pedido de armazenamento persistente.
+- [x] **Backup:** exportar (Web Share ou download), validar, migrar, prévia, confirmar e importar em transação única. Testar com arquivo corrompido.
+- [x] **Rotina fixa:** tela em Configurações para criar, editar, pausar, reativar e encerrar.
+- [x] **Agendamentos:** geração de 14 dias sem retroativo, regra de edição da rotina, extras, transições de estado, reagendar e desfazer. Testes de dominio/ para tudo.
+- [x] **Sessões:** registro rápido, sessão avulsa, concluir agendamento na mesma transação, editar e excluir.
+- [x] **Carga:** cálculos diário, semanal, indicador de 7 dias e histórico curto, com testes. Telas no Hoje e no Progresso.
+- [x] **Check-in e anotações simples.**
+- [x] **Painel Hoje:** agendamentos do dia, pendências de 7 dias, check-in, carga, próximos 3 dias, aviso de backup.
+- [x] **Progresso:** histórico com edição e histórico de carga.
+- [x] **Dados de teste:** gerador de 1 ano de dados fictícios para medir desempenho.
+- [x] **Fechamento:** passar todos os critérios da V1a no iPhone.
 
 ### V1b
 
