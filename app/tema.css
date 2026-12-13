@@ -1,0 +1,383 @@
+/*
+  TEMA DO LUTA TRACK
+  ------------------
+  Todas as cores, fontes, tamanhos e cantos ficam aqui, como variáveis CSS.
+  Para mudar o visual, mude os valores em :root. O resto do código só usa var(--...).
+*/
+
+/* ---------- Fontes locais (public/fontes) ---------- */
+/* font-display: swap mostra o texto na fonte do sistema até a fonte carregar,
+   em vez de deixar a tela em branco. */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fontes/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fontes/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fontes/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fontes/inter-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fontes/barlow-condensed-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fontes/barlow-condensed-700.woff2') format('woff2');
+}
+
+:root {
+  /* ---------- Superfícies ---------- */
+  --cor-fundo: #0b0c0e;
+  --cor-cartao: #16181c;
+  --cor-cartao-borda: #24272d;
+  --cor-botao-secundario: #1e2126;
+  --cor-botao-secundario-borda: #2e3238;
+  --cor-barra-abas: #111215;
+  --cor-folha: #16181c; /* folha que sobe de baixo (registro rápido) */
+  --cor-sombra-folha: rgba(0, 0, 0, 0.6);
+
+  /* ---------- Texto ---------- */
+  --cor-texto: #f2f2f0;
+  --cor-texto-intermediario: #c9cdd3;
+  --cor-texto-secundario: #9aa0a8;
+
+  /* ---------- Destaque (só ações principais, aba ativa e item selecionado) ---------- */
+  --cor-destaque: #ff5a1f;
+  --cor-destaque-texto: #170803;
+  --cor-selecionado-borda: #ff5a1f;
+  --cor-selecionado-fundo: #2a140b;
+  --cor-selecionado-texto: #ffb08f;
+
+  /* ---------- Modalidades (faixa lateral, etiqueta e pontos do calendário) ---------- */
+  --cor-boxe: #6b9bff;
+  --cor-muay-thai: #f07cb8;
+  --cor-mma: #42c7d6;
+  --cor-bjj: #b79cff;
+
+  /* ---------- Estados (sempre com texto ou ícone junto) ---------- */
+  --cor-concluido: #4cc38a;
+  --cor-concluido-fundo: #13261e;
+  --cor-pendente: #e8b93c;
+  --cor-pendente-fundo: #1c1810;
+  --cor-pendente-borda: #4a3a14;
+  --cor-nao-realizado: #8a3a3a;
+  --cor-cancelado: #6b7079;
+  --cor-reagendado: #6b7079;
+
+  /* ---------- Tela de treino (V1b) ---------- */
+  --cor-treino-trabalho: #ff5a1f;
+  --cor-treino-trabalho-texto: #170803;
+  --cor-treino-trabalho-secundario: #4a1906;
+  --cor-treino-descanso: #0f3b2c;
+  --cor-treino-descanso-texto: #e6f5ee;
+  --cor-treino-descanso-secundario: #9bcbb6;
+
+  /* ---------- Tipografia ---------- */
+  --fonte-texto: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fonte-numeros: 'Barlow Condensed', 'Inter', sans-serif;
+  --tamanho-titulo-tela: 34px;
+  --peso-titulo-tela: 700;
+  --tamanho-titulo-secao: 13px;
+  --espaco-letras-titulo-secao: 0.6px;
+  --tamanho-texto: 16px;
+  --tamanho-texto-pequeno: 13px;
+
+  /* ---------- Formas e medidas ---------- */
+  --raio-cartao: 16px;
+  --raio-botao: 12px;
+  --raio-botao-principal: 16px;
+  --altura-botao: 44px; /* mínimo recomendado para toque */
+  --altura-botao-principal: 62px;
+  --largura-faixa-modalidade: 4px;
+  --espaco: 16px; /* margem padrão das telas */
+  --espaco-pequeno: 8px;
+  --altura-barra-abas: 64px;
+
+  /* ---------- Animação (curta, nada decorativo) ---------- */
+  --duracao-animacao: 180ms;
+
+  /* ---------- Áreas seguras do iPhone (entalhe e barra inferior) ---------- */
+  /* env(...) só tem valor quando a página usa viewport-fit=cover (ver index.html). */
+  --area-segura-topo: env(safe-area-inset-top, 0px);
+  --area-segura-baixo: env(safe-area-inset-bottom, 0px);
+  --area-segura-esquerda: env(safe-area-inset-left, 0px);
+  --area-segura-direita: env(safe-area-inset-right, 0px);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Impede o iPhone de aumentar o texto sozinho ao girar a tela. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--tamanho-texto);
+  line-height: 1.35;
+  /* Tira o destaque cinza que o Safari põe ao tocar em botões. */
+  -webkit-tap-highlight-color: transparent;
+  /* Evita o "pulo" elástico que puxa a página inteira para baixo. */
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Números grandes (horários, carga, timer): fonte condensada e dígitos de largura fixa,
+   para os números não "dançarem" quando mudam. */
+.numero {
+  font-family: var(--fonte-numeros);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Estrutura da tela ---------- */
+.tela {
+  padding: calc(var(--area-segura-topo) + 24px) calc(var(--espaco) + var(--area-segura-direita))
+    calc(var(--altura-barra-abas) + var(--area-segura-baixo) + 24px)
+    calc(var(--espaco) + var(--area-segura-esquerda));
+}
+
+.titulo-tela {
+  margin: 0 0 20px;
+  font-size: var(--tamanho-titulo-tela);
+  font-weight: var(--peso-titulo-tela);
+  letter-spacing: -0.5px;
+}
+
+.titulo-secao {
+  margin: 24px 4px 10px;
+  font-size: var(--tamanho-titulo-secao);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--espaco-letras-titulo-secao);
+  color: var(--cor-texto-secundario);
+}
+
+.texto-secundario {
+  color: var(--cor-texto-secundario);
+}
+
+.texto-intermediario {
+  color: var(--cor-texto-intermediario);
+}
+
+/* ---------- Cartões ---------- */
+.cartao {
+  position: relative;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  padding: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+/* Faixa lateral colorida da modalidade (4px à esquerda do cartão). */
+.cartao[data-modalidade]::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  bottom: 14px;
+  width: var(--largura-faixa-modalidade);
+  border-radius: 2px;
+  background: var(--cor-modalidade);
+}
+.cartao[data-modalidade] {
+  padding-left: 28px;
+}
+
+/* Cada modalidade define --cor-modalidade, usada pela faixa, etiqueta e pontos. */
+[data-modalidade='boxe'] {
+  --cor-modalidade: var(--cor-boxe);
+}
+[data-modalidade='muay-thai'] {
+  --cor-modalidade: var(--cor-muay-thai);
+}
+[data-modalidade='mma'] {
+  --cor-modalidade: var(--cor-mma);
+}
+[data-modalidade='bjj'] {
+  --cor-modalidade: var(--cor-bjj);
+}
+
+.etiqueta-modalidade {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--cor-modalidade);
+}
+
+/* Cartão de aviso/pendência (amarelo). */
+.cartao-pendencia {
+  background: var(--cor-pendente-fundo);
+  border-color: var(--cor-pendente-borda);
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--altura-botao);
+  padding: 0 16px;
+  border-radius: var(--raio-botao);
+  border: 1px solid var(--cor-botao-secundario-borda);
+  background: var(--cor-botao-secundario);
+  color: var(--cor-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--duracao-animacao), opacity var(--duracao-animacao);
+}
+.botao:active {
+  transform: scale(0.97);
+}
+.botao:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Ação principal (Salvar, Iniciar...): laranja, alta e larga. */
+.botao-principal {
+  width: 100%;
+  min-height: var(--altura-botao-principal);
+  border-radius: var(--raio-botao-principal);
+  border: none;
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Botão com borda tracejada ("+ Adicionar treino extra"). */
+.botao-tracejado {
+  width: 100%;
+  background: transparent;
+  border-style: dashed;
+  color: var(--cor-texto-intermediario);
+}
+
+/* Item selecionado numa grade de opções (intensidade, energia, dor...). */
+.selecionado,
+[aria-pressed='true'],
+[aria-checked='true'] {
+  border-color: var(--cor-selecionado-borda);
+  background: var(--cor-selecionado-fundo);
+  color: var(--cor-selecionado-texto);
+}
+
+/* Contorno visível ao navegar com teclado. */
+:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* ---------- Avisos no topo (modo instalado, atualização) ---------- */
+.avisos {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 50;
+  padding: calc(var(--area-segura-topo) + 8px) calc(var(--espaco) + var(--area-segura-direita)) 0
+    calc(var(--espaco) + var(--area-segura-esquerda));
+  pointer-events: none; /* só o cartão do aviso recebe toques */
+}
+.aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px 12px 12px 16px;
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-cartao-borda);
+  box-shadow: 0 8px 24px var(--cor-sombra-folha);
+  animation: aviso-entra var(--duracao-animacao) ease-out;
+}
+.aviso-texto {
+  flex: 1;
+  font-size: 14px;
+}
+.aviso-texto strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.aviso-pendencia {
+  background: var(--cor-pendente-fundo);
+  border-color: var(--cor-pendente-borda);
+}
+.aviso-pendencia strong {
+  color: var(--cor-pendente);
+}
+.aviso .botao {
+  flex-shrink: 0;
+}
+.aviso .botao-destaque {
+  border: none;
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+}
+
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Quem pediu para reduzir movimento no iPhone não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,28 @@
+# Configuração de publicação no Netlify.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# sw.js, index.html e manifest.json nunca podem ficar presos em cache do navegador:
+# é por eles que o app descobre que existe uma versão nova.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Os arquivos de assets/ têm um código no nome que muda a cada versão,
+# então podem ficar em cache por muito tempo.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,26 @@
+{
+  "name": "luta-track",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PWA pessoal de treinos de luta (Boxe, Muay Thai, MMA e BJJ)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "icones": "node scripts/gerar-icones.js",
+    "fontes": "node scripts/copiar-fontes.js"
+  },
+  "dependencies": {
+    "idb": "^8.0.4"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
