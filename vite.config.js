@@ -20,5 +20,8 @@ export default defineConfig({
   test: {
     include: ['testes/**/*.test.js'],
     environment: 'node',
+    // Os testes rodam no fuso de São Paulo, o mesmo do celular, para pegar erros de
+    // data perto da meia-noite (o caso das 23h30).
+    env: { TZ: 'America/Sao_Paulo' },
   },
 });
