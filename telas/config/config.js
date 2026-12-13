@@ -1,17 +1,26 @@
 // Configurações: abre pela engrenagem do Hoje.
-// Rotina fixa entra na Etapa 6 e Backup na Etapa 5.
+// Rotina fixa entra na Etapa 6.
 import { el } from '../../app/dom.js';
 import { cabecalho } from '../../app/cabecalho.js';
 import { armazenamentoEhPersistente, pedirArmazenamentoPersistente } from '../../dados/persistencia.js';
+import { secaoBackup } from './backup.js';
 
-export async function desenhar(tela) {
+export async function desenhar(tela, _rota, mensagemInicial) {
   const persistente = await armazenamentoEhPersistente();
+
+  // Redesenha a tela inteira (depois de importar um backup), mostrando uma mensagem.
+  const recarregar = (mensagem) => {
+    tela.replaceChildren();
+    desenhar(tela, _rota, mensagem);
+  };
+
   tela.append(
     cabecalho({ titulo: 'Configurações', voltar: { rotulo: 'Hoje', href: '#hoje' } }),
+    mensagemInicial ? el('div', { classe: 'cartao cartao-sucesso', role: 'status' }, [el('p', { texto: mensagemInicial })]) : null,
     el('h2', { classe: 'titulo-secao', texto: 'Rotina fixa' }),
     el('div', { classe: 'cartao' }, [el('p', { classe: 'texto-secundario', texto: 'Em breve: suas aulas fixas da semana.' })]),
     el('h2', { classe: 'titulo-secao', texto: 'Backup' }),
-    el('div', { classe: 'cartao' }, [el('p', { classe: 'texto-secundario', texto: 'Em breve: exportar e importar seus dados.' })]),
+    await secaoBackup(recarregar),
     el('p', { classe: 'rodape-versao texto-secundario', texto: `LUTA TRACK · versão ${__VERSAO_APP__}` }),
     linhaArmazenamento(persistente),
   );

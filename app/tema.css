@@ -475,3 +475,97 @@ textarea {
 .rodape-botao {
   font-size: var(--tamanho-texto-pequeno);
 }
+
+/* ---------- Formulários e grupos de botões ---------- */
+.linha-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.linha-botoes .botao {
+  flex: 1;
+}
+.pilha-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pilha-botoes .botao {
+  width: 100%;
+}
+.rotulo-campo {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+/* Grade de opções (intensidade, energia, lembrete...). */
+.grade-opcoes {
+  display: grid;
+  gap: 8px;
+}
+.grade-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.grade-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.grade-opcoes .botao {
+  padding: 0 4px;
+}
+.titulo-cartao {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Mensagem de resultado (sucesso ou erro), sempre em texto. */
+.mensagem:empty {
+  display: none;
+}
+.mensagem {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--cor-texto-intermediario);
+}
+.mensagem[data-tipo='erro'] {
+  color: var(--cor-pendente);
+}
+.mensagem[data-tipo='ok'] {
+  color: var(--cor-concluido);
+}
+.cartao-sucesso {
+  background: var(--cor-concluido-fundo);
+  border-color: var(--cor-concluido);
+  color: var(--cor-concluido);
+}
+.cartao-sucesso p {
+  margin: 0;
+}
+
+/* Tabela da prévia do backup. */
+.tabela-previa {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tabela-previa th {
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  text-align: right;
+  padding: 4px 0;
+}
+.tabela-previa td {
+  padding: 6px 0;
+  border-top: 1px solid var(--cor-cartao-borda);
+  text-align: right;
+}
+.tabela-previa td:first-child,
+.tabela-previa th:first-child {
+  text-align: left;
+}
+.tabela-previa .numero {
+  font-size: 18px;
+}
