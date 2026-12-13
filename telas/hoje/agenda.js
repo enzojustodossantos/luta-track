@@ -1,7 +1,9 @@
 // Agenda no Hoje: cartões dos agendamentos, ações (folha que sobe de baixo) e os
 // formulários de treino extra, edição e reagendamento.
-// "Concluir" (registro rápido) entra na Etapa 8.
 import { el } from '../../app/dom.js';
+import { icone } from '../../app/icones.js';
+import { abrirConcluir, abrirEdicaoSessao, resumoSessao } from '../../app/registro-rapido.js';
+import { sessoes } from '../../dados/sessoes.js';
 import { abrirFolha } from '../../app/folha.js';
 import { grupoOpcoes } from '../../app/opcoes.js';
 import { contador } from '../../app/contador.js';
@@ -48,27 +50,64 @@ export async function cartaoAgendamento(ag, { hoje, rotinasPorId, aoMudar }) {
   const titulo = tituloDoAgendamento({ ...ag, rotinaId: ag.rotinaId ?? origem?.rotinaId }, rotinasPorId);
   const semRegistro = estaSemRegistro(ag, hoje);
 
+  const abrir = () => abrirAcoes(ag, { titulo, aoMudar });
+  // O botão Concluir fica no próprio cartão, como no protótipo, para o registro
+  // rápido levar poucos toques. O resto das ações abre tocando no cartão.
+  const podeConcluir = acoesPermitidas(ag).includes('concluir');
+
   return el(
-    'button',
+    'div',
     {
       classe: `cartao cartao-agendamento${semRegistro ? ' cartao-pendencia' : ''}`,
-      type: 'button',
       dados: { modalidade: ag.modalidade, estado: semRegistro ? 'sem-registro' : ag.estado },
-      'aria-label': `${ag.hora} ${nomeModalidade(ag.modalidade)}, ${titulo}, ${NOMES_ESTADO[ag.estado]}. Abrir ações`,
-      aoClicar: () => abrirAcoes(ag, { titulo, aoMudar }),
     },
     [
-      el('div', { classe: 'linha-espacada' }, [
-        el('span', { classe: 'cartao-agendamento-topo' }, [
-          el('span', { classe: 'horario numero', texto: ag.hora }),
-          el('span', { classe: 'etiqueta-modalidade', texto: nomeModalidade(ag.modalidade) }),
-        ]),
-        el('span', { classe: 'selo-estado', texto: semRegistro ? 'Sem registro' : NOMES_ESTADO[ag.estado] }),
-      ]),
-      el('span', { classe: 'linha-principal', texto: `${titulo} · ${ag.duracaoPrevistaMin} min` }),
-      el('span', { classe: 'linha-detalhe', texto: linhaDeDetalhe(ag, destino, origem) }),
+      el(
+        'button',
+        {
+          classe: 'cartao-agendamento-info',
+          type: 'button',
+          'aria-label': `${ag.hora} ${nomeModalidade(ag.modalidade)}, ${titulo}, ${NOMES_ESTADO[ag.estado]}. Abrir ações`,
+          aoClicar: abrir,
+        },
+        [
+          el('span', { classe: 'cartao-agendamento-topo' }, [
+            el('span', { classe: 'horario numero', texto: ag.hora }),
+            el('span', { classe: 'etiqueta-modalidade', texto: nomeModalidade(ag.modalidade) }),
+          ]),
+          el('span', { classe: 'linha-principal', texto: `${titulo} · ${ag.duracaoPrevistaMin} min` }),
+          el('span', { classe: 'linha-detalhe', texto: podeConcluir
+            ? `${linhaDeDetalhe(ag, destino, origem)} · ${semRegistro ? 'Sem registro' : NOMES_ESTADO[ag.estado]}`
+            : linhaDeDetalhe(ag, destino, origem) }),
+        ],
+      ),
+      podeConcluir
+        ? el('button', { classe: 'botao botao-concluir', type: 'button', aoClicar: () => abrirConcluir(ag, { titulo, aoSalvar: aoMudar }) }, [
+            icone('confirmar', 18),
+            el('span', { texto: 'Concluir' }),
+          ])
+        : el('span', { classe: 'selo-estado', texto: NOMES_ESTADO[ag.estado] }),
     ],
   );
+}
+
+/** Cartão de um treino avulso (sessão sem agendamento). Tocar abre a edição. */
+export function cartaoSessaoAvulsa(sessao, { aoMudar }) {
+  return el('div', { classe: 'cartao cartao-agendamento', dados: { modalidade: sessao.modalidade, estado: 'concluido' } }, [
+    el(
+      'button',
+      { classe: 'cartao-agendamento-info', type: 'button', 'aria-label': `Treino avulso de ${nomeModalidade(sessao.modalidade)}. Editar`, aoClicar: () => abrirEdicaoSessao(sessao, { aoSalvar: aoMudar }) },
+      [
+        el('span', { classe: 'cartao-agendamento-topo' }, [
+          el('span', { classe: 'horario numero', texto: sessao.horaInicio }),
+          el('span', { classe: 'etiqueta-modalidade', texto: nomeModalidade(sessao.modalidade) }),
+        ]),
+        el('span', { classe: 'linha-principal', texto: resumoSessao(sessao) }),
+        el('span', { classe: 'linha-detalhe', texto: 'Registro avulso' }),
+      ],
+    ),
+    el('span', { classe: 'selo-estado', texto: 'Feito' }),
+  ]);
 }
 
 /** Linha compacta de "Próximos dias". */
@@ -94,6 +133,11 @@ export function linhaProximo(ag, { rotinasPorId, aoMudar }) {
 // ---------- Ações ----------
 
 async function abrirAcoes(ag, { titulo, aoMudar }) {
+  // Concluído: o que se muda é a sessão (editar ou excluir).
+  if (ag.estado === 'concluido') {
+    const sessao = await sessoes.porAgendamento(ag.id);
+    if (sessao) return abrirEdicaoSessao(sessao, { aoSalvar: aoMudar });
+  }
   const acoes = acoesPermitidas(ag);
   const original = acoes.includes('voltar-original') ? await agendamentos.obter(ag.reagendadoDeId) : undefined;
   const mensagem = el('p', { classe: 'erros-formulario', role: 'alert' });
@@ -111,6 +155,11 @@ async function abrirAcoes(ag, { titulo, aoMudar }) {
   };
 
   const botoes = [];
+  if (acoes.includes('concluir')) {
+    botoes.push(
+      botaoAcao(ag.estado === 'nao-realizado' ? 'Registrar treino atrasado' : 'Concluir', 'Registrar duração e intensidade.', () => abrirConcluir(ag, { titulo, aoSalvar: aoMudar })),
+    );
+  }
   if (acoes.includes('nao-realizado')) {
     botoes.push(botaoAcao('Não fiz', 'Conta como falta.', () => pedirMotivo(ag, 'Não fiz', 'Conta como falta.', naoRealizado, aoMudar)));
   }
@@ -127,12 +176,6 @@ async function abrirAcoes(ag, { titulo, aoMudar }) {
   if (acoes.includes('desfazer')) {
     const texto = ag.estado === 'reagendado' ? 'Volta para pendente e apaga o novo agendamento.' : 'Volta para pendente.';
     botoes.push(botaoAcao(ag.estado === 'reagendado' ? 'Desfazer reagendamento' : 'Desfazer cancelamento', texto, executar(() => desfazer(ag.id))));
-  }
-  if (acoes.includes('concluir') && ag.estado === 'nao-realizado') {
-    botoes.push(el('p', { classe: 'texto-secundario texto-pequeno', texto: 'Registrar o treino atrasado chega na próxima etapa.' }));
-  }
-  if (ag.estado === 'concluido') {
-    botoes.push(el('p', { classe: 'texto-secundario', texto: 'Treino concluído. Para mudar, edite ou exclua a sessão no histórico.' }));
   }
 
   const folha = abrirFolha({

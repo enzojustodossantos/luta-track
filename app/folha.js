@@ -10,19 +10,24 @@ let aberta = null;
 /**
  * @param {object} opcoes
  * @param {string} opcoes.titulo
+ * @param {string} [opcoes.rotulo]      linha pequena acima do título (ex.: "BJJ · AULA 10:00")
+ * @param {string} [opcoes.modalidade]  pinta o rótulo com a cor da modalidade
  * @param {Node[]} opcoes.conteudo
  * @param {() => void} [opcoes.aoFechar]
  * @returns {{ fechar: () => void, painel: HTMLElement }}
  */
-export function abrirFolha({ titulo, conteudo, aoFechar }) {
+export function abrirFolha({ titulo, rotulo, modalidade, conteudo, aoFechar }) {
   aberta?.fechar();
 
   const anterior = document.activeElement;
   const idTitulo = `folha-titulo-${Date.now()}`;
-  const painel = el('div', { classe: 'folha', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': idTitulo, tabindex: '-1' }, [
+  const painel = el('div', { classe: 'folha', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': idTitulo, tabindex: '-1', dados: modalidade ? { modalidade } : undefined }, [
     el('div', { classe: 'folha-alca', 'aria-hidden': 'true' }),
     el('div', { classe: 'folha-topo' }, [
-      el('h2', { classe: 'folha-titulo', id: idTitulo, texto: titulo }),
+      el('div', {}, [
+        rotulo ? el('p', { classe: 'etiqueta-modalidade folha-rotulo', texto: rotulo }) : null,
+        el('h2', { classe: 'folha-titulo', id: idTitulo, texto: titulo }),
+      ]),
       el('button', { classe: 'botao folha-fechar', type: 'button', texto: 'Fechar', aoClicar: () => fechar() }),
     ]),
     el('div', { classe: 'folha-corpo' }, conteudo),

@@ -1,5 +1,5 @@
 // Repositório de SessaoRealizada.
-// Salvar, editar e excluir junto com o agendamento ligado entram na Etapa 8.
+// Salvar, editar e excluir junto com o agendamento ligado: ver dados/registro.js.
 import { banco } from './banco.js';
 import { criarRepositorio, faixa } from './repositorio.js';
 
