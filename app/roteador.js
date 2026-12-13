@@ -1,6 +1,7 @@
 // Roteador: olha o hash do endereço e desenha a tela certa.
 import { lerRota, ROTAS } from './rotas.js';
 import { marcarAbaAtiva } from './barra-abas.js';
+import { fecharFolha } from './folha.js';
 import * as hoje from '../telas/hoje/hoje.js';
 import * as treinar from '../telas/treinar/treinar.js';
 import * as diario from '../telas/diario/diario.js';
@@ -23,6 +24,7 @@ let limparTelaAnterior = null;
 export function iniciarRoteador(conteudo, barra) {
   async function mostrar() {
     const { nome, partes } = lerRota(location.hash);
+    fecharFolha();
     if (typeof limparTelaAnterior === 'function') limparTelaAnterior();
     limparTelaAnterior = null;
 

@@ -6,6 +6,7 @@ import { grupoOpcoes } from '../../app/opcoes.js';
 import { contador } from '../../app/contador.js';
 import { montarHash } from '../../app/rotas.js';
 import { rotinas } from '../../dados/rotinas.js';
+import { salvarRotinas } from '../../dados/agenda.js';
 import { novoId } from '../../dados/ids.js';
 import { MODALIDADES, CONTEXTOS, nomeModalidade } from '../../dominio/catalogo.js';
 import { hoje, nomeDiaSemana, formatarDataCurta } from '../../dominio/datas.js';
@@ -144,9 +145,9 @@ export async function desenharFormularioRotina(tela, id) {
     try {
       if (criando) {
         const novas = criarRotinas({ ...lerCampos(), dias: dias.valor() }, { hoje: hoje(), gerarId: novoId });
-        for (const r of novas) await rotinas.salvar(r);
+        await salvarRotinas(novas);
       } else {
-        await rotinas.salvar(editarRotina(rotina, { ...lerCampos(), diaSemana: dias.valor() }));
+        await salvarRotinas([editarRotina(rotina, { ...lerCampos(), diaSemana: dias.valor() })]);
       }
       location.hash = '#config';
     } catch (erro) {
@@ -183,7 +184,7 @@ function acoesDaRotina(rotina) {
     type: 'button',
     texto: situacao === 'ativa' ? 'Pausar' : 'Reativar',
     aoClicar: async () => {
-      await rotinas.salvar(situacao === 'ativa' ? pausarRotina(rotina) : reativarRotina(rotina));
+      await salvarRotinas([situacao === 'ativa' ? pausarRotina(rotina) : reativarRotina(rotina)]);
       location.hash = '#config';
     },
   });
@@ -200,7 +201,7 @@ function acoesDaRotina(rotina) {
         encerrar.textContent = 'Toque de novo para encerrar';
         return;
       }
-      await rotinas.salvar(encerrarRotina(rotina, hoje()));
+      await salvarRotinas([encerrarRotina(rotina, hoje())]);
       location.hash = '#config';
     },
   });

@@ -8,6 +8,8 @@ import { criarBarraAbas } from './barra-abas.js';
 import { iniciarRoteador } from './roteador.js';
 import { abrirBanco } from '../dados/banco.js';
 import { pedirArmazenamentoPersistente } from '../dados/persistencia.js';
+import { sincronizarAgenda } from '../dados/agenda.js';
+import { hoje } from '../dominio/datas.js';
 
 async function iniciar() {
   const conteudo = document.getElementById('conteudo');
@@ -29,12 +31,37 @@ async function iniciar() {
     return;
   }
 
+  await sincronizarComSeguranca();
+  acompanharVirada();
+
   // Não esperamos a resposta: o app abre normalmente enquanto o pedido é feito.
   pedirArmazenamentoPersistente().catch(() => {});
 
   const barra = criarBarraAbas();
   document.body.append(barra);
   iniciarRoteador(conteudo, barra);
+}
+
+// Cria na agenda o que falta da rotina fixa (próximos 14 dias). Se falhar, o app
+// abre mesmo assim: na próxima abertura ele tenta de novo.
+async function sincronizarComSeguranca() {
+  try {
+    await sincronizarAgenda();
+  } catch (erro) {
+    console.error('Falha ao atualizar a agenda', erro);
+  }
+}
+
+// No iPhone o app pode ficar dias aberto em segundo plano. Quando ele volta para a
+// tela num dia diferente, atualizamos a agenda e redesenhamos a tela atual.
+function acompanharVirada() {
+  let dia = hoje();
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || hoje() === dia) return;
+    dia = hoje();
+    await sincronizarComSeguranca();
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
 }
 
 function mostrarErroDoBanco(conteudo, erro) {

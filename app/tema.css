@@ -690,3 +690,200 @@ a.botao {
 .botao-tracejado {
   margin-top: 4px;
 }
+
+/* ---------- Folha que sobe de baixo ---------- */
+body.com-folha {
+  overflow: hidden;
+}
+.folha-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  animation: aparecer var(--duracao-animacao) ease-out;
+}
+.folha {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px calc(20px + var(--area-segura-baixo));
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-cartao-borda);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  outline: none;
+  animation: subir var(--duracao-animacao) ease-out;
+}
+.folha-fundo.saindo {
+  opacity: 0;
+  transition: opacity var(--duracao-animacao);
+}
+.folha-alca {
+  width: 40px;
+  height: 5px;
+  margin: 0 auto 8px;
+  border-radius: 3px;
+  background: var(--cor-botao-secundario-borda);
+}
+.folha-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.folha-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.folha-fechar {
+  min-width: 80px;
+}
+.folha-subtitulo {
+  margin: 6px 0 16px;
+}
+.folha-confirmar {
+  width: 100%;
+  margin-top: 8px;
+}
+@keyframes subir {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+.botao-acao {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 16px;
+  text-align: left;
+}
+.botao-acao-rotulo {
+  font-size: 16px;
+  font-weight: 600;
+}
+.botao-acao-explicacao {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--cor-texto-secundario);
+}
+.linha-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+input[type='date'].campo-entrada {
+  color-scheme: dark;
+  text-align: left;
+}
+
+/* ---------- Agenda ---------- */
+.lista-cartoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lista-cartoes .cartao {
+  margin: 0;
+}
+button.cartao {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.cartao-agendamento .linha-principal,
+.cartao-agendamento .linha-detalhe {
+  display: block;
+}
+.cartao-agendamento-topo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.selo-estado {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--cor-botao-secundario);
+  color: var(--cor-texto-secundario);
+}
+.cartao[data-estado='pendente'] .selo-estado {
+  color: var(--cor-texto-intermediario);
+}
+.cartao[data-estado='sem-registro'] .selo-estado {
+  color: var(--cor-pendente);
+}
+.cartao[data-estado='concluido'] .selo-estado {
+  background: var(--cor-concluido-fundo);
+  color: var(--cor-concluido);
+}
+.cartao[data-estado='nao-realizado'] .selo-estado {
+  color: var(--cor-perigo-texto);
+  background: transparent;
+  border: 1px solid var(--cor-nao-realizado);
+}
+/* Cancelado e reagendado: cinza e mais apagado, mas com o texto do estado. */
+.cartao[data-estado='cancelado'],
+.cartao[data-estado='reagendado'] {
+  opacity: 0.6;
+}
+.lista-proximos {
+  padding: 4px 16px;
+}
+.linha-proximo {
+  display: grid;
+  grid-template-columns: 10px 72px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--cor-cartao-borda);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.linha-proximo:last-child {
+  border-bottom: none;
+}
+.ponto-modalidade {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cor-modalidade);
+}
+.linha-proximo-data {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+.linha-proximo-titulo {
+  font-weight: 600;
+  font-size: 15px;
+}
+.linha-proximo-hora {
+  font-size: 18px;
+}
+.linha-proximo[data-estado='cancelado'] {
+  opacity: 0.6;
+}

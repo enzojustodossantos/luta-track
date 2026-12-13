@@ -3,6 +3,7 @@ import { el } from '../../app/dom.js';
 import { salvarArquivo } from '../../app/arquivos.js';
 import { configuracoes } from '../../dados/configuracoes.js';
 import { lerTudo } from '../../dados/banco.js';
+import { sincronizarAgenda } from '../../dados/agenda.js';
 import {
   prepararExportacao,
   lerArquivoDeBackup,
@@ -114,6 +115,8 @@ export async function secaoBackup(recarregarTela) {
         confirmar.disabled = true;
         try {
           await aplicarImportacao(lido.dados);
+          // O backup pode ser antigo: completa a agenda dos próximos 14 dias.
+          await sincronizarAgenda().catch(() => {});
           previa.replaceChildren();
           recarregarTela('Backup importado. Seus dados foram substituídos.');
         } catch (erro) {
