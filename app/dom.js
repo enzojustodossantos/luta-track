@@ -32,3 +32,11 @@ export function el(tag, props = {}, filhos = []) {
 export function limpar(elemento) {
   elemento.replaceChildren();
 }
+
+/**
+ * Coloca filhos dentro de um elemento, pulando null, undefined e false.
+ * (O append do navegador escreveria "null" como texto.)
+ */
+export function anexar(pai, ...filhos) {
+  pai.append(...filhos.filter((f) => f !== null && f !== undefined && f !== false));
+}

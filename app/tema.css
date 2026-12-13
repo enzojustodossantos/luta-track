@@ -87,6 +87,7 @@
   --cor-pendente-fundo: #1c1810;
   --cor-pendente-borda: #4a3a14;
   --cor-nao-realizado: #8a3a3a;
+  --cor-perigo-texto: #e7a3a3; /* texto de ações destrutivas (Encerrar, Excluir) */
   --cor-cancelado: #6b7079;
   --cor-reagendado: #6b7079;
 
@@ -568,4 +569,124 @@ textarea {
 }
 .tabela-previa .numero {
   font-size: 18px;
+}
+
+/* ---------- Contador − / + ---------- */
+.contador {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.contador-botao {
+  width: 52px;
+  min-height: 52px;
+  padding: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+.contador-valor {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.contador-numero {
+  font-size: 48px;
+  line-height: 1;
+}
+.contador-unidade {
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+}
+
+/* ---------- Campos de formulário ---------- */
+.campo {
+  margin-bottom: 18px;
+}
+.campo-entrada {
+  width: 100%;
+  min-height: var(--altura-botao);
+  padding: 0 14px;
+  border-radius: var(--raio-botao);
+  border: 1px solid var(--cor-botao-secundario-borda);
+  background: var(--cor-botao-secundario);
+  /* 16px ou mais: abaixo disso o iPhone dá zoom na página ao tocar no campo. */
+  font-size: 16px;
+}
+.campo-entrada::placeholder {
+  color: var(--cor-texto-secundario);
+}
+input[type='time'].campo-entrada {
+  /* O seletor de hora do iPhone fica centralizado e escuro, como o resto do app. */
+  color-scheme: dark;
+  text-align: left;
+}
+.erros-formulario:empty {
+  display: none;
+}
+.erros-formulario {
+  margin: 0 0 12px;
+  color: var(--cor-pendente);
+  font-size: 14px;
+}
+
+/* ---------- Cartões de lista (rotina, agendamento, sessão) ---------- */
+a.cartao-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.linha-espacada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.horario {
+  font-size: 22px;
+}
+.linha-principal {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.linha-detalhe {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+/* Rotina pausada ou encerrada: mais apagada, mas sempre com o texto da situação. */
+.cartao[data-situacao='pausada'],
+.cartao[data-situacao='encerrada'] {
+  opacity: 0.6;
+}
+.encerradas {
+  margin-top: 16px;
+}
+.encerradas summary {
+  min-height: var(--altura-botao);
+  display: flex;
+  align-items: center;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  cursor: pointer;
+}
+.grade-dias .botao {
+  font-size: 13px;
+}
+.botao-perigo {
+  color: var(--cor-perigo-texto);
+  border-color: var(--cor-nao-realizado);
+}
+.texto-pequeno {
+  font-size: 13px;
+}
+.botao-principal + .pilha-botoes {
+  margin-top: 16px;
+}
+a.botao {
+  text-decoration: none;
+}
+.botao-tracejado {
+  margin-top: 4px;
 }
