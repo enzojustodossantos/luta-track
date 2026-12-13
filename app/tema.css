@@ -1280,3 +1280,10 @@ button.item-historico,
 .cartao .linha-espacada > .texto-pequeno {
   text-align: right;
 }
+.texto-anotacao-historico {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+}

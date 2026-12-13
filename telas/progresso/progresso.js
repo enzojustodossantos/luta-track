@@ -9,6 +9,7 @@ import { sessoes } from '../../dados/sessoes.js';
 import { agendamentos } from '../../dados/agendamentos.js';
 import { rotinas } from '../../dados/rotinas.js';
 import { checkins } from '../../dados/checkins.js';
+import { anotacoes } from '../../dados/anotacoes.js';
 import { nomeModalidade, nomeContexto } from '../../dominio/catalogo.js';
 import { hoje as dataDeHoje, somarDias, formatarDataCurta, nomeMes, compararDatas } from '../../dominio/datas.js';
 import { cargaDaSessao, cargasSemanais, indicadorDeCarga, DIAS_INDICADOR, DIAS_MEDIA } from '../../dominio/carga.js';
@@ -16,6 +17,7 @@ import { resumoCheckin } from '../../dominio/checkin.js';
 import { lerMes, limitesDoMes, somarMes, semanasDoCalendario, marcasDoMes, historicoDoMes, rotuloSemana } from '../../dominio/progresso.js';
 import { tituloDoAgendamento, abrirAcoes } from '../hoje/agenda.js';
 import { formatarCarga } from '../hoje/carga.js';
+import { abrirAnotacao } from '../diario/diario.js';
 
 const SEMANAS_GRAFICO = 8;
 const ALTURA_BARRAS = 120; // igual a .barra-trilho-alto no tema
@@ -29,17 +31,23 @@ export async function desenhar(tela, { partes = [] } = {}) {
   // O gráfico olha 8 semanas até a semana atual; o indicador, 35 dias até hoje.
   const inicioCarga = somarDias(hoje, -Math.max(SEMANAS_GRAFICO * 7 + 6, DIAS_INDICADOR + DIAS_MEDIA));
 
-  const [doMes, agDoMes, recentes, primeira, todasRotinas, checkinsDoMes] = await Promise.all([
+  const [doMes, agDoMes, recentes, primeira, todasRotinas, checkinsDoMes, anotacoesDoMes] = await Promise.all([
     sessoes.porPeriodo(inicio, fim),
     agendamentos.porPeriodo(inicio, fim),
     sessoes.porPeriodo(inicioCarga, hoje),
     sessoes.primeiraData(),
     rotinas.listar(),
     checkins.porPeriodo(inicio, fim),
+    anotacoes.porPeriodo(inicio, fim),
   ]);
   const rotinasPorId = new Map(todasRotinas.map((r) => [r.id, r]));
   const agPorId = new Map(agDoMes.map((a) => [a.id, a]));
   const checkinPorDia = new Map(checkinsDoMes.map((c) => [c.data, c]));
+  const anotacoesPorDia = new Map();
+  for (const a of anotacoesDoMes) {
+    if (!anotacoesPorDia.has(a.data)) anotacoesPorDia.set(a.data, []);
+    anotacoesPorDia.get(a.data).push(a);
+  }
   const aoMudar = () => {
     tela.replaceChildren();
     desenhar(tela, { partes });
@@ -57,7 +65,7 @@ export async function desenhar(tela, { partes = [] } = {}) {
     calendario(mes, hoje, marcasDoMes(doMes, agDoMes, hoje)),
     graficoSemanal(recentes, hoje, primeira),
     el('h2', { classe: 'titulo-secao', texto: 'Histórico' }),
-    ...historico(historicoDoMes(doMes, agDoMes, hoje), { checkinPorDia, tituloDaSessao, rotinasPorId, aoMudar, mes }),
+    ...historico(historicoDoMes(doMes, agDoMes, hoje), { checkinPorDia, anotacoesPorDia, tituloDaSessao, rotinasPorId, aoMudar }),
   );
 }
 
@@ -164,13 +172,15 @@ function graficoSemanal(recentes, hoje, primeira) {
   ]);
 }
 
-function historico(dias, { checkinPorDia, tituloDaSessao, rotinasPorId, aoMudar, mes }) {
-  if (dias.length === 0 && checkinPorDia.size === 0) {
+function historico(dias, { checkinPorDia, anotacoesPorDia, tituloDaSessao, rotinasPorId, aoMudar }) {
+  if (dias.length === 0 && checkinPorDia.size === 0 && anotacoesPorDia.size === 0) {
     return [el('div', { classe: 'cartao' }, [el('p', { classe: 'texto-secundario', texto: 'Nenhum treino registrado neste mês.' })])];
   }
-  // Dias só com check-in também entram, para o check-in aparecer no histórico.
+  // Dias só com check-in ou anotação também entram, para eles aparecerem no histórico.
   const porData = new Map(dias.map((d) => [d.data, d]));
-  for (const data of checkinPorDia.keys()) if (!porData.has(data)) porData.set(data, { data, sessoes: [], semRegistro: [], faltas: [] });
+  for (const data of [...checkinPorDia.keys(), ...anotacoesPorDia.keys()]) {
+    if (!porData.has(data)) porData.set(data, { data, sessoes: [], semRegistro: [], faltas: [] });
+  }
   const ordenados = [...porData.values()].sort((a, b) => compararDatas(b.data, a.data));
 
   return ordenados.map((dia) => {
@@ -220,6 +230,16 @@ function historico(dias, { checkinPorDia, tituloDaSessao, rotinasPorId, aoMudar,
           ],
         );
       }),
+      ...(anotacoesPorDia.get(dia.data) ?? []).map((a) =>
+        el('button', { classe: 'cartao item-historico', type: 'button', 'aria-label': 'Editar anotação', aoClicar: () => abrirAnotacao({ anotacao: a, aoMudar }) }, [
+          el('span', { classe: 'item-historico-texto' }, [
+            el('span', { classe: 'linha-detalhe', texto: a.modalidade ? `Anotação · ${nomeModalidade(a.modalidade)}` : 'Anotação' }),
+            // textContent: o texto aparece como foi escrito, nunca vira HTML.
+            el('span', { classe: 'texto-anotacao-historico', texto: a.texto }),
+          ]),
+          el('span', { classe: 'item-historico-editar', 'aria-hidden': 'true' }, [icone('lapis', 18)]),
+        ]),
+      ),
     ]);
   });
 }
