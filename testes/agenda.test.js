@@ -92,6 +92,14 @@ describe('estados no banco', () => {
     expect(await agendamentos.obter(novo.id)).toBeUndefined();
   });
 
+  it('voltar ao original a partir do agendamento novo', async () => {
+    const ag = await extra();
+    const { novo } = await reagendarAgendamento(ag.id, { data: '2026-12-15', hora: '07:00' });
+    await desfazer((await agendamentos.obter(novo.id)).reagendadoDeId);
+    expect((await agendamentos.obter(ag.id)).estado).toBe('pendente');
+    expect(await agendamentos.contar()).toBe(1);
+  });
+
   it('desfazer bloqueado não altera nada', async () => {
     const ag = await extra();
     const { novo } = await reagendarAgendamento(ag.id, { data: '2026-12-15', hora: '07:00' });

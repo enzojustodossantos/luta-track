@@ -60,6 +60,9 @@ describe('transições', () => {
     expect(acoesPermitidas(com('cancelado'))).toEqual(['desfazer']);
     expect(acoesPermitidas(com('reagendado'))).toEqual(['desfazer']);
     expect(acoesPermitidas(com('concluido'))).toEqual([]);
+    const { novo } = reagendar(base, { data: '2026-12-15', hora: '20:00' }, { gerarId });
+    expect(acoesPermitidas(novo)).toContain('voltar-original');
+    expect(acoesPermitidas(cancelar(novo))).not.toContain('voltar-original');
   });
 });
 

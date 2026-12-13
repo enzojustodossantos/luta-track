@@ -93,8 +93,9 @@ export function linhaProximo(ag, { rotinasPorId, aoMudar }) {
 
 // ---------- Ações ----------
 
-function abrirAcoes(ag, { titulo, aoMudar }) {
+async function abrirAcoes(ag, { titulo, aoMudar }) {
   const acoes = acoesPermitidas(ag);
+  const original = acoes.includes('voltar-original') ? await agendamentos.obter(ag.reagendadoDeId) : undefined;
   const mensagem = el('p', { classe: 'erros-formulario', role: 'alert' });
 
   // Roda a ação; se a regra recusar, a mensagem aparece na própria folha.
@@ -118,6 +119,11 @@ function abrirAcoes(ag, { titulo, aoMudar }) {
   }
   if (acoes.includes('reagendar')) botoes.push(botaoAcao('Reagendar', 'Escolher outra data ou horário.', () => abrirReagendar(ag, aoMudar)));
   if (acoes.includes('editar')) botoes.push(botaoAcao('Editar', 'Muda só este dia, não a rotina.', () => abrirFormulario({ ag, aoMudar })));
+  if (original) {
+    botoes.push(
+      botaoAcao('Voltar para o horário original', `Volta para ${formatarDataCurta(original.data)} às ${original.hora}.`, executar(() => desfazer(original.id))),
+    );
+  }
   if (acoes.includes('desfazer')) {
     const texto = ag.estado === 'reagendado' ? 'Volta para pendente e apaga o novo agendamento.' : 'Volta para pendente.';
     botoes.push(botaoAcao(ag.estado === 'reagendado' ? 'Desfazer reagendamento' : 'Desfazer cancelamento', texto, executar(() => desfazer(ag.id))));

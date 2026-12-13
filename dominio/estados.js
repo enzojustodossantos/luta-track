@@ -54,7 +54,12 @@ export const estaSemRegistro = (agendamento, hoje) =>
 export function acoesPermitidas(agendamento) {
   switch (agendamento.estado) {
     case 'pendente':
-      return ['concluir', 'nao-realizado', 'cancelar', 'reagendar', 'editar'];
+      // Um agendamento criado por reagendamento também oferece voltar ao horário
+      // original. É o mesmo "desfazer reagendamento", feito a partir do agendamento
+      // novo (o original fica escondido em "Próximos dias").
+      return agendamento.reagendadoDeId
+        ? ['concluir', 'nao-realizado', 'cancelar', 'reagendar', 'editar', 'voltar-original']
+        : ['concluir', 'nao-realizado', 'cancelar', 'reagendar', 'editar'];
     case 'nao-realizado':
       return ['concluir'];
     case 'cancelado':
