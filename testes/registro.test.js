@@ -57,6 +57,14 @@ describe('concluir', () => {
 describe('avulsa, editar e excluir', () => {
   const campos = { data: '2026-12-13', horaInicio: '07:00', modalidade: 'mma', contexto: 'sozinho', duracaoMin: 30, intensidade: 8, nota: '' };
 
+  it('primeiraData devolve a sessão mais antiga', async () => {
+    expect(await sessoes.primeiraData()).toBeNull();
+    await registrarAvulsa({ ...campos, data: '2026-12-10' });
+    await registrarAvulsa({ ...campos, data: '2026-11-02' });
+    await registrarAvulsa({ ...campos, data: '2026-12-01' });
+    expect(await sessoes.primeiraData()).toBe('2026-11-02');
+  });
+
   it('avulsa fica sem agendamento, e várias avulsas convivem', async () => {
     await registrarAvulsa(campos);
     await registrarAvulsa(campos);

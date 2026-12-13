@@ -969,3 +969,70 @@ button.cartao {
 .folha-topo {
   margin-bottom: 16px;
 }
+
+/* ---------- Carga ---------- */
+.cartao-carga {
+  margin-top: 16px;
+}
+.carga-grande {
+  margin: 4px 0 2px;
+  font-size: 56px;
+  line-height: 1;
+}
+.linha-carga {
+  margin-bottom: 4px;
+}
+.selo-faixa {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--cor-botao-secundario);
+  color: var(--cor-texto-intermediario);
+}
+.selo-faixa[data-faixa='dentro'] {
+  background: var(--cor-concluido-fundo);
+  color: var(--cor-concluido);
+}
+.selo-faixa[data-faixa='acima'] {
+  background: var(--cor-pendente-fundo);
+  color: var(--cor-pendente);
+}
+.barras-carga {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.barra-coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.barra-trilho {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+}
+.barra {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--cor-botao-secundario-borda);
+}
+.barra[data-modalidade] {
+  background: var(--cor-modalidade);
+}
+.barra-rotulo {
+  font-size: 11px;
+  color: var(--cor-texto-secundario);
+}
+/* No Hoje os dois botões ficam um embaixo do outro: lado a lado o texto quebrava. */
+.linha-botoes-hoje {
+  flex-direction: column;
+}
+.linha-botoes-hoje .botao {
+  width: 100%;
+}

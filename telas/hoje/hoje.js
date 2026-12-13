@@ -1,5 +1,5 @@
 // Aba Hoje. Nesta etapa: agenda de hoje (com os treinos avulsos do dia), treino
-// extra, registrar treino e próximos dias.
+// extra, registrar treino, carga e próximos dias.
 // Pendências, check-in, carga e aviso de backup entram na Etapa 11.
 import { el, anexar } from '../../app/dom.js';
 import { cabecalho } from '../../app/cabecalho.js';
@@ -9,6 +9,7 @@ import { agendamentos } from '../../dados/agendamentos.js';
 import { rotinas } from '../../dados/rotinas.js';
 import { sessoes } from '../../dados/sessoes.js';
 import { abrirAvulsa } from '../../app/registro-rapido.js';
+import { cartaoCarga } from './carga.js';
 import { cartaoAgendamento, cartaoSessaoAvulsa, linhaProximo, abrirFormulario } from './agenda.js';
 
 /** Quantos dias depois de hoje aparecem em "Próximos dias". */
@@ -53,6 +54,7 @@ export async function desenhar(tela) {
       el('button', { classe: 'botao botao-tracejado', type: 'button', texto: '+ Adicionar treino extra', aoClicar: () => abrirFormulario({ aoMudar }) }),
       el('button', { classe: 'botao', type: 'button', texto: 'Registrar treino', aoClicar: () => abrirAvulsa({ aoSalvar: aoMudar }) }),
     ]),
+    await cartaoCarga(hoje),
     el('h2', { classe: 'titulo-secao', texto: 'Próximos dias' }),
     proximosVisiveis.length
       ? el('div', { classe: 'cartao lista-proximos' }, proximosVisiveis.map((ag) => linhaProximo(ag, contexto)))
