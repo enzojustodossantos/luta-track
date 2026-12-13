@@ -1,5 +1,5 @@
 // Aba Hoje. Nesta etapa: agenda de hoje (com os treinos avulsos do dia), treino
-// extra, registrar treino, carga e próximos dias.
+// extra, registrar treino, check-in, carga e próximos dias.
 // Pendências, check-in, carga e aviso de backup entram na Etapa 11.
 import { el, anexar } from '../../app/dom.js';
 import { cabecalho } from '../../app/cabecalho.js';
@@ -10,6 +10,7 @@ import { rotinas } from '../../dados/rotinas.js';
 import { sessoes } from '../../dados/sessoes.js';
 import { abrirAvulsa } from '../../app/registro-rapido.js';
 import { cartaoCarga } from './carga.js';
+import { cartaoCheckin } from './checkin.js';
 import { cartaoAgendamento, cartaoSessaoAvulsa, linhaProximo, abrirFormulario } from './agenda.js';
 
 /** Quantos dias depois de hoje aparecem em "Próximos dias". */
@@ -44,6 +45,7 @@ export async function desenhar(tela) {
   anexar(
     tela,
     cabecalho({ titulo: 'Hoje', subtitulo: formatarDataLonga(hoje), acao: { rotulo: 'Configurações', icone: 'engrenagem', href: '#config' } }),
+    await cartaoCheckin(hoje),
     el('h2', { classe: 'titulo-secao', texto: 'Agenda de hoje' }),
     cartoesDoDia.length
       ? el('div', { classe: 'lista-cartoes' }, cartoesDoDia)

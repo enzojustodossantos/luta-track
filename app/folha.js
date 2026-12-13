@@ -32,6 +32,13 @@ export function abrirFolha({ titulo, rotulo, modalidade, conteudo, aoFechar }) {
     ]),
     el('div', { classe: 'folha-corpo' }, conteudo),
   ]);
+  // No iPhone o teclado pode cobrir o campo ativo: ao entrar num campo, rolamos a
+  // folha para deixá-lo no meio (depois do teclado terminar de subir).
+  painel.addEventListener('focusin', (evento) => {
+    if (evento.target.matches('input, textarea, select')) {
+      setTimeout(() => evento.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+    }
+  });
   const fundo = el('div', { classe: 'folha-fundo' }, [painel]);
   fundo.addEventListener('click', (evento) => {
     if (evento.target === fundo) fechar();

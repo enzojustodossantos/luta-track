@@ -1036,3 +1036,31 @@ button.cartao {
 .linha-botoes-hoje .botao {
   width: 100%;
 }
+
+/* ---------- Check-in e Diário ---------- */
+.cartao-checkin .rotulo-campo {
+  margin-top: 10px;
+}
+.grade-dor .botao {
+  padding: 0 2px;
+  font-size: 14px;
+}
+.campo-local-dor {
+  margin-top: 10px;
+}
+.cartao-anotacao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.texto-anotacao {
+  /* Mantém as quebras de linha que você digitou. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.45;
+}
+select.campo-entrada {
+  color-scheme: dark;
+  appearance: auto;
+}
