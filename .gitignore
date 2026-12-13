@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+
+# Build do Vite
+dist/
+dist-ssr/
+*.local
+
+# Cache e relatórios de testes
+coverage/
+.vite/
+.vitest/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Editor e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
