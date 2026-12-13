@@ -132,7 +132,7 @@ export function linhaProximo(ag, { rotinasPorId, aoMudar }) {
 
 // ---------- Ações ----------
 
-async function abrirAcoes(ag, { titulo, aoMudar }) {
+export async function abrirAcoes(ag, { titulo, aoMudar }) {
   // Concluído: o que se muda é a sessão (editar ou excluir).
   if (ag.estado === 'concluido') {
     const sessao = await sessoes.porAgendamento(ag.id);

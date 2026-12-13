@@ -85,6 +85,7 @@
   --cor-concluido-fundo: #13261e;
   --cor-pendente: #e8b93c;
   --cor-pendente-fundo: #1c1810;
+  --cor-pendente-texto-botao: #1c1405; /* texto escuro sobre o botão amarelo "Fiz" */
   --cor-pendente-borda: #4a3a14;
   --cor-nao-realizado: #8a3a3a;
   --cor-perigo-texto: #e7a3a3; /* texto de ações destrutivas (Encerrar, Excluir) */
@@ -1063,4 +1064,42 @@ button.cartao {
 select.campo-entrada {
   color-scheme: dark;
   appearance: auto;
+}
+
+/* ---------- Pendências do Hoje (amarelo) ---------- */
+.pendencia-topo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--cor-pendente);
+}
+.pendencia-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cartao-pendencia .linha-principal {
+  font-size: 17px;
+}
+.botao-pendencia {
+  background: var(--cor-pendente);
+  border-color: var(--cor-pendente);
+  color: var(--cor-pendente-texto-botao);
+}
+.botao-pendencia-secundario {
+  background: transparent;
+  border-color: var(--cor-pendente-borda);
 }

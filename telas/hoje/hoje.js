@@ -1,6 +1,7 @@
-// Aba Hoje. Nesta etapa: agenda de hoje (com os treinos avulsos do dia), treino
-// extra, registrar treino, check-in, carga e próximos dias.
-// Pendências, check-in, carga e aviso de backup entram na Etapa 11.
+// Aba Hoje, de cima para baixo (como no protótipo):
+// aviso de backup, pendências "Fez?" dos últimos 7 dias, treinos sem intensidade,
+// check-in, agenda de hoje (com os avulsos), extra e registrar treino, carga e
+// próximos 3 dias. "Treinar agora" entra na V1b.
 import { el, anexar } from '../../app/dom.js';
 import { cabecalho } from '../../app/cabecalho.js';
 import { hoje as dataDeHoje, formatarDataLonga, somarDias } from '../../dominio/datas.js';
@@ -11,6 +12,10 @@ import { sessoes } from '../../dados/sessoes.js';
 import { abrirAvulsa } from '../../app/registro-rapido.js';
 import { cartaoCarga } from './carga.js';
 import { cartaoCheckin } from './checkin.js';
+import { cartaoPendencia, cartaoSemIntensidade, cartaoAvisoBackup } from './pendencias.js';
+import { configuracoes } from '../../dados/configuracoes.js';
+import { pendenciasDoHoje, avisoDeBackup, DIAS_PENDENCIAS } from '../../dominio/painel.js';
+import { sessoesSemIntensidade } from '../../dominio/carga.js';
 import { cartaoAgendamento, cartaoSessaoAvulsa, linhaProximo, abrirFormulario } from './agenda.js';
 
 /** Quantos dias depois de hoje aparecem em "Próximos dias". */
@@ -18,12 +23,18 @@ const DIAS_PROXIMOS = 3;
 
 export async function desenhar(tela) {
   const hoje = dataDeHoje();
-  const [doDia, sessoesDoDia, proximos, todasRotinas] = await Promise.all([
+  const [doDia, sessoesDoDia, proximos, todasRotinas, passados, todasSessoes, config] = await Promise.all([
     agendamentos.porData(hoje),
     sessoes.porPeriodo(hoje, hoje),
     agendamentos.porPeriodo(somarDias(hoje, 1), somarDias(hoje, DIAS_PROXIMOS)),
     rotinas.listar(),
+    agendamentos.porPeriodo(somarDias(hoje, -DIAS_PENDENCIAS), somarDias(hoje, -1)),
+    sessoes.listar(),
+    configuracoes.obter(),
   ]);
+  const pendencias = pendenciasDoHoje(passados, hoje);
+  const semIntensidade = sessoesSemIntensidade(todasSessoes);
+  const backup = avisoDeBackup(config, hoje, todasRotinas.length > 0 || todasSessoes.length > 0);
   const rotinasPorId = new Map(todasRotinas.map((r) => [r.id, r]));
 
   // Depois de qualquer ação, a tela é desenhada de novo com os dados do banco.
@@ -45,6 +56,9 @@ export async function desenhar(tela) {
   anexar(
     tela,
     cabecalho({ titulo: 'Hoje', subtitulo: formatarDataLonga(hoje), acao: { rotulo: 'Configurações', icone: 'engrenagem', href: '#config' } }),
+    backup.mostrar ? cartaoAvisoBackup(backup) : null,
+    ...pendencias.map((ag) => cartaoPendencia(ag, contexto)),
+    ...semIntensidade.map((sessao) => cartaoSemIntensidade(sessao, contexto)),
     await cartaoCheckin(hoje),
     el('h2', { classe: 'titulo-secao', texto: 'Agenda de hoje' }),
     cartoesDoDia.length
